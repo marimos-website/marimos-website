@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mood Booster 💕 Buat Ifaa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght=400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #fff0f5;
+      --pink: #ff6b9d;
+      --orange: #ff922b;
+      --yellow: #ffd93d;
+      --green: #6bcb77;
+      --blue: #4d96ff;
+      --text: #2d2d2d;
+      --sub: #888;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 60px;
+      overflow-x: hidden;
+    }
+
+    /* ===== BANNER ===== */
+    .ifaa-banner {
+      width: 100%;
+      background: linear-gradient(135deg, #ff6b9d, #ff922b, #ffd93d);
+      background-size: 200% 200%;
+      animation: gradShift 4s ease infinite;
+      padding: 14px 16px 12px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      box-shadow: 0 4px 20px rgba(255,107,157,.45);
+    }
+    .ifaa-banner h2 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.45rem;
+      color: #fff;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 10px rgba(0,0,0,.2);
+    }
+    .ifaa-banner small {
+      display: block;
+      font-size: .72rem;
+      color: rgba(255,255,255,.88);
+      font-weight: 700;
+      margin-top: 3px;
+      letter-spacing: 1px;
+    }
+    @keyframes gradShift {
+      0%,100% { background-position: 0% 50%; }
+      50%      { background-position: 100% 50%; }
+    }
+
+    /* ===== FLOATING HEARTS ===== */
+    .hearts-bg {
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .h {
+      position: absolute; bottom: -40px;
+      font-size: 1.5rem; opacity: 0;
+      animation: floatH linear infinite;
+    }
+    @keyframes floatH {
+      0%   { transform: translateY(0) rotate(0deg);   opacity: 0; }
+      10%  { opacity: .55; }
+      90%  { opacity: .25; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    .wrap {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 480px;
+      padding: 25px 16px 20px;
+    }
+
+    .header { text-align: center; margin-bottom: 20px; animation: popIn .6s cubic-bezier(.175,.885,.32,1.275) both; }
+    .header .erow { font-size: 2.4rem; letter-spacing: 6px; margin-bottom: 6px; animation: bounce 2s infinite; }
+    .header h1 { font-family: 'Fredoka One', cursive; font-size: 2rem; color: var(--pink); }
+    .header p  { font-size: .88rem; color: var(--sub); font-weight: 700; margin-top: 4px; }
+
+    .tabs {
+      display: flex; background: #fce4ec; border-radius: 50px;
+      padding: 4px; margin-bottom: 16px;
+      animation: popIn .7s cubic-bezier(.175,.885,.32,1.275) .1s both;
+    }
+    .tab {
+      flex: 1; padding: 10px 0; border: none; background: transparent;
+      border-radius: 50px; font-family: 'Nunito', sans-serif;
+      font-size: .88rem; font-weight: 800; cursor: pointer; transition: all .3s; color: var(--sub);
+    }
+    .tab.active { background: #fff; color: var(--text); box-shadow: 0 3px 12px rgba(0,0,0,.1); }
+
+    .card {
+      background: #fff; border-radius: 26px; padding: 30px 22px;
+      min-height: 210px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      box-shadow: 0 8px 32px rgba(255,107,157,.14);
+      margin-bottom: 16px; position: relative; overflow: hidden;
+      animation: popIn .7s cubic-bezier(.175,.885,.32,1.275) .2s both;
+      transition: transform .2s;
+    }
+    .card-bar { position: absolute; top: 0; left: 0; right: 0; height: 6px; border-radius: 26px 26px 0 0; }
+    .card-emoji { font-size: 3.5rem; margin-bottom: 14px; display: block; }
+    .card-text  { font-size: 1.1rem; font-weight: 700; color: var(--text); line-height: 1.6; }
+    .card-author{ font-size: .85rem; color: var(--pink); font-weight: 800; margin-top: 15px; }
+
+    .btn-row {
+      display: flex; gap: 12px;
+      animation: popIn .8s cubic-bezier(.175,.885,.32,1.275) .3s both;
+    }
+    .btn {
+      flex: 1; padding: 14px 0; border: none; border-radius: 50px;
+      font-family: 'Nunito', sans-serif; font-size: .93rem; font-weight: 800;
+      cursor: pointer; transition: all .2s;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:active { transform: scale(.95); }
+    .btn-main  { background: linear-gradient(135deg, var(--pink), var(--orange)); color: #fff; box-shadow: 0 6px 20px rgba(255,107,157,.35); }
+    .btn-share { background: #fff; color: var(--text); border: 2.5px solid #fce4ec; }
+
+    .counter-badge {
+      display: inline-block; background: #fff; color: var(--pink);
+      font-size: .75rem; font-weight: 800; padding: 6px 16px;
+      border-radius: 50px; margin: 15px auto; border: 2px solid #fce4ec;
+    }
+
+    .mood-box {
+      background: #fff; border-radius: 20px; padding: 18px 20px;
+      box-shadow: 0 4px 16px rgba(0,0,0,.05);
+      animation: popIn .9s cubic-bezier(.175,.885,.32,1.275) .4s both;
+    }
+    .mood-box p { font-size: .85rem; font-weight: 800; color: var(--sub); text-align: center; margin-bottom: 12px; }
+    .mood-emojis { display: flex; justify-content: space-around; }
+    .mbtn {
+      font-size: 1.8rem; background: none; border: none; cursor: pointer;
+      padding: 8px; border-radius: 50%; transition: all .2s; opacity: .4;
+    }
+    .mbtn:hover, .mbtn.on { opacity: 1; transform: scale(1.2); background: #fce4ec; }
+
+    .toast {
+      position: fixed; bottom: 26px; left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #2d2d2d; color: #fff;
+      padding: 12px 24px; border-radius: 50px;
+      font-size: .86rem; font-weight: 700;
+      transition: transform .4s cubic-bezier(.175,.885,.32,1.275);
+      z-index: 999;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(.85) translateY(20px); }
+      to   { opacity: 1; transform: scale(1)   translateY(0);    }
+    }
+    @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    @keyframes wiggle { 0%,100%{transform:rotate(0)} 25%{transform:rotate(-10deg)} 75%{transform:rotate(10deg)} }
+    .slide { animation: slideIn .4s ease both; }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body oncontextmenu="return false;" onkeydown="return false;">
+
+<!-- BANNER -->
+<div class="ifaa-banner">
+  <h2>💕 Buat Ifaa Cantikku 💕</h2>
+  <small>✨ Setiap hari adalah hari yang indah bersamamu ✨</small>
+</div>
+
+<div class="hearts-bg" id="hbg"></div>
+
+<div class="wrap">
+  <div class="header">
+    <div class="erow">🌈✨😄</div>
+    <h1>Mood Booster!</h1>
+    <p>Senyum dulu dong hari ini! 😊</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('joke',this)">😂 Jokes Lucu</button>
+    <button class="tab" onclick="switchTab('motiv',this)">💪 Motivasi</button>
+  </div>
+
+  <div class="card">
+    <div class="card-bar" id="cBar" style="background: linear-gradient(90deg,#ff6b9d,#ffd93d);"></div>
+    <span class="card-emoji" id="cEmoji">🌸</span>
+    <p class="card-text" id="cText">Hai Ifaa! Tekan tombol di bawah untuk cari kebahagiaanmu hari ini! ✨</p>
+    <p class="card-author" id="cAuthor"></p>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-main" onclick="next()">🎲 Lagi Dong!</button>
+    <button class="btn btn-share" onclick="share()">📤 Bagikan</button>
+  </div>
+
+  <div style="text-align: center;">
+    <div class="counter-badge" id="counter">Mulai sebarkan kebahagiaan!</div>
+  </div>
+
+  <div class="mood-box">
+    <p>Gimana perasaan Ifaa sekarang?</p>
+    <div class="mood-emojis">
+      <button class="mbtn" onclick="mood(this,0)">😭</button>
+      <button class="mbtn" onclick="mood(this,1)">😔</button>
+      <button class="mbtn" onclick="mood(this,2)">😐</button>
+      <button class="mbtn" onclick="mood(this,3)">😊</button>
+      <button class="mbtn" onclick="mood(this,4)">🤩</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== DATABASE GENERATOR (MILIARAN KOMBINASI) ===== */
+const panggil = ["Ifaa cantik, ", "Hei Ifaa, ", "Ifaa kesayangan, ", "Ifaa manis, ", "Dear Ifaa, ", "Khusus buat Ifaa, ", "Untuk kamu Ifaa, "];
+
+const motivA = [
+  "jangan pernah lupa kalau kamu itu berharga banget. ",
+  "tetap semangat ya menjalani hari ini. ",
+  "kalau kamu ngerasa capek, istirahat dulu ya. ",
+  "kamu itu jauh lebih kuat dari apa yang kamu bayangkan. ",
+  "tersenyumlah sekarang karena senyummu itu menular. ",
+  "jangan dengerin omongan orang lain yang bikin kamu jatuh. ",
+  "kamu berhak mendapatkan semua kebahagiaan di dunia ini. ",
+  "kamu sudah berjuang dengan sangat luar biasa sampai titik ini. "
+];
+
+const motivB = [
+  "Dunia ini jadi jauh lebih indah sejak ada kamu di dalamnya. ",
+  "Ingat, selalu ada aku di sini yang siap dukung kamu kapan pun. ",
+  "Setiap tantangan hari ini cuma proses biar kamu jadi lebih hebat besok. ",
+  "Satu senyuman manis darimu bisa meredakan badai yang sedang lelah. ",
+  "Jangan paksa dirimu untuk sempurna, jadi dirimu sendiri saja sudah cukup. ",
+  "Segala hal yang melelahkan hari ini pasti akan diganti kebahagiaan berkali lipat. "
+];
+
+const motivC = [
+  "Semoga harimu dipenuhi keajaiban ya! ✨",
+  "Peluk jauh dan semangat penuh buat kamu! 💕",
+  "Aku bangga banget punya kamu. Stay happy! 🎀",
+  "Yuk, melangkah pelan-pelan tapi pasti! 🌈",
+  "Jangan lupa makan tepat waktu dan jaga kesehatanmu! 🌸"
+];
+
+/* ===== DATABASE JOKES (STRUKTUR GOMBAL & TEBAKAN) ===== */
+const jokeTanya = [
+  "Kamu tahu nggak bedanya kamu sama modem? ",
+  "Kenapa kucing nggak pernah sekolah? ",
+  "Kucing apa yang paling romantis di dunia ini? ",
+  "Kamu itu mirip banget sama minyak wangi deh. ",
+  "Kenapa matahari selalu tenggelam di sore hari? ",
+  "Tahu nggak kenapa air laut itu rasanya asin? ",
+  "Kalau kamu diibaratkan jadi senar gitar, tahu aku mau jadi apa? "
+];
+
+const jokeJawab = [
+  "Kalau modem menghubungkan ke internet, kalau kamu menghubungkan ke masa depanku! 😜",
+  "Karena mereka sibuk nge-meong buat nyuri hati kamu lah! 🤣",
+  "Kucing-ta dirimu sepanjang waktu dong tentunya. 🙈",
+  "Soalnya setiap kali kamu lewat, wangi kebahagiaannya nempel terus di pikiranku! 😆",
+  "Soalnya dia nggak bisa berenang, makanya buru-buru sembunyi! 😂",
+  "Karena ikannya pada keringetan capek kejar-kejaran sama nelayan! 🌊",
+  "Aku mau jadi kotaknya, biar setiap kali kamu dipetik, aku bisa meluk kamu terus! 💕"
+];
+
+const emojis = ["🤣", "😜", "😆", "😂", "🙈", "✨", "🌸", "🌈", "🎀", "💖"];
+
+let curTab = 'joke';
+let count = 0;
+let curText = '';
+
+// Generator Kalimat Otomatis
+function generateContent(type) {
+  const rand = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  
+  if (type === 'motiv') {
+    const teks = rand(panggil) + rand(motivA) + rand(motivB) + rand(motivC);
+    return { e: rand(emojis), t: teks, a: "— Mood Support Untukmu" };
+  } else {
+    // Menjamin tanya dan jawab berpasangan sempurna agar tetap lucu
+    const idx = Math.floor(Math.random() * jokeTanya.length);
+    return { e: rand(emojis), t: jokeTanya[idx] + jokeJawab[idx], a: "— Jokes Receh" };
+  }
+}
+
+const hbg = document.getElementById('hbg');
+['💕','🌸','✨','💖','🌈','😊'].forEach((e,i) => {
+  const d = document.createElement('div');
+  d.className = 'h'; d.textContent = e;
+  d.style.left = (Math.random() * 90) + '%';
+  d.style.animation = `floatH ${6 + Math.random()*4}s ${Math.random()*5}s linear infinite`;
+  hbg.appendChild(d);
+});
+
+function next() {
+  const item = generateContent(curTab);
+  
+  const eEl = document.getElementById('cEmoji');
+  const tEl = document.getElementById('cText');
+  const aEl = document.getElementById('cAuthor');
+
+  eEl.style.animation = 'none';
+  void eEl.offsetWidth; 
+  
+  eEl.textContent = item.e;
+  tEl.textContent = item.t;
+  aEl.textContent = item.a;
+  curText = item.t;
+
+  eEl.style.animation = 'wiggle 0.5s ease';
+  tEl.classList.add('slide');
+  setTimeout(() => tEl.classList.remove('slide'), 500);
+
+  count++;
+  document.getElementById('counter').textContent = `✨ Sudah ${count} kebahagiaan terkirim!`;
+}
+
+function switchTab(tab, btn) {
+  curTab = tab;
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('cBar').style.background = tab === 'joke' 
+    ? 'linear-gradient(90deg,#ff6b9d,#ffd93d)' 
+    : 'linear-gradient(90deg,#4d96ff,#6bcb77)';
+  next();
+}
+
+function share() {
+  if (!curText) return toast('Pilih konten dulu ya! 😊');
+  const msg = `"${curText}"\n\nDikirim dengan cinta buat Ifaa 💕`;
+  if (navigator.share) {
+    navigator.share({ text: msg });
+  } else {
+    navigator.clipboard.writeText(msg).then(() => toast('Teks disalin! 📋'));
+  }
+}
+
+const moodRes = ['Peluk jauh! 🤗', 'Sini cerita.. 💙', 'Semangat terus! ✨', 'Cakep! Terusin ya 😊', 'Luar biasa! 🔥'];
+function mood(btn, i) {
+  document.querySelectorAll('.mbtn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  toast(moodRes[i]);
+}
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2000);
+}
+
+/* ── PROTEKSI KODE UTAMA (Anti-Klik Kanan & F12) ── */
+document.addEventListener('contextmenu', event => event.preventDefault());
+document.onkeydown = function(e) {
+  if (e.keyCode == 123 || 
+     (e.ctrlKey && e.shiftKey && (e.keyCode == 'I'.charCodeAt(0) || e.keyCode == 'J'.charCodeAt(0))) || 
+     (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0))) {
+     return false;
+  }
+};
+</script>
+</body>
+</html>
